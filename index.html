@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Health Diary</title>
+</head>
+<body>
+  <h1>Health Diary</h1>
+  <p>A simple diary for taking notes about your health.</p>
+
+  <div class="form">
+    <div class="field">
+      <label>Meal Time</label>
+      <select id="mealTime">
+        <option value="Before Breakfast">Breakfast</option>
+        <option value="Before Lunch">Before Lunch</option>
+        <option value="After Lunch">After Lunch</option>
+        <option value="Before Dinner">Before Dinner</option>
+        <option value="After Dinner">After Dinner</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Water Intake</label>
+      <input type="tel" id="waterIntake" placeholder="eg: 150 (in ml)">
+    </div>
+
+    <div class="field">
+      <label>Exercise Duration</label>
+      <input type="tel" id="exerciseDuration" placeholder="eg: 30 (in min)">
+    </div>
+
+    <div class="field">
+      <label>Blood Sugar</label>
+      <input type="tel" id="bloodSugar" placeholder="eg: 120 (in mg/dl)">
+    </div>
+
+    <button id="addBtn">Submit</button>
+  </div>
+
+  <div class="list" id="list"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

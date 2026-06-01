@@ -1,0 +1,169 @@
+/* ============================================================
+   Health Diary — signature style
+   DM Mono · Blacksword title · terracotta accent · warm cream
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&display=swap');
+
+@font-face {
+  font-family: 'Blacksword';
+  src: url('/usr/share/fonts/Blacksword.otf') format('opentype'),
+       url('/usr/share/fonts/Blacksword.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+  --accent: #D85A30;
+  --accent-light: #FAECE7;
+  --color-text-primary: #1a1a18;
+  --color-text-secondary: #5f5e5a;
+  --color-text-tertiary: #888780;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f1efe8;
+  --color-border-tertiary: rgba(0, 0, 0, 0.15);
+  --color-border-secondary: rgba(0, 0, 0, 0.3);
+  --border-radius-md: 8px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Mono', monospace;
+  background: var(--color-background-secondary);
+  color: var(--color-text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+}
+
+/* constrain top-level elements to a centered column */
+body > * { width: 100%; max-width: 480px; }
+
+/* ── Header ── */
+h1 {
+  font-family: 'Blacksword', cursive;
+  font-size: 40px;
+  font-weight: normal;
+  letter-spacing: 1px;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+/* intro line under the title */
+body > p {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin-bottom: 1.75rem;
+}
+
+/* ── Add form ── */
+.form { margin-bottom: 1.75rem; }
+
+.field { margin-bottom: 10px; }
+.field label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+  margin-bottom: 6px;
+  padding-left: 2px;
+}
+.field input,
+.field select {
+  width: 100%;
+  font-family: 'DM Mono', monospace;
+  font-size: 14px;
+  color: var(--color-text-primary);
+  background: var(--color-background-secondary);
+  border: 0.5px solid var(--color-border-secondary);
+  border-radius: var(--border-radius-md);
+  padding: 10px 14px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.field input::placeholder { color: var(--color-text-tertiary); }
+.field input:focus,
+.field select:focus { border-color: var(--accent); }
+.field select { appearance: none; cursor: pointer; }
+
+/* ── Submit button ── */
+#addBtn {
+  width: 100%;
+  margin-top: 6px;
+  font-family: 'DM Mono', monospace;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: var(--border-radius-md);
+  padding: 11px;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+}
+#addBtn:hover  { opacity: 0.85; }
+#addBtn:active { transform: scale(0.99); }
+
+/* ── Entry list ── */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 14px;
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-md);
+  transition: border-color 0.15s;
+  animation: fadeIn 0.2s ease;
+}
+.card:hover { border-color: var(--color-border-secondary); }
+
+.card-body { flex: 1; min-width: 0; }
+.card-body div {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+.card-body .card-meal {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+/* ── Edit + delete — appear on hover ── */
+.actions { display: flex; align-items: center; gap: 5px; }
+.edit, .delete {
+  opacity: 0;
+  background: none;
+  border: none;
+  color: var(--color-text-tertiary);
+  cursor: pointer;
+  line-height: 1;
+  padding: 0 3px;
+  transition: opacity 0.15s, color 0.15s;
+}
+.edit { font-size: 22px; }
+.delete { font-size: 30px; }
+.card:hover .edit,
+.card:hover .delete { opacity: 1; }
+.edit:hover, .delete:hover { color: var(--accent); }
+
+/* ── Animation ── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
